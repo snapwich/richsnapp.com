@@ -12,7 +12,7 @@ heroDisabled: true
 ---
 
 import { Image } from "astro:assets";
-import LightboxGallery from "components/LightboxGallery.astro";
+import Gallery from "components/Gallery.astro";
 import imgCapFrame from "./capframe.png";
 import img3080tiRiser from "./3080ti-riser.png";
 import imgRiserNoRiser from "./riser-no-riser.png";
@@ -117,26 +117,16 @@ different power supply altogether.
 
 I leave you with a build list and some more pictures of the build process. Enjoy!
 
-<LightboxGallery class="wall">
-  <a href={img8899.src}>
-    <Image src={img8899} height={200} alt="not a lot of pci-e riser cable fan clearance" />
-  </a>
-  <a href={img8904.src}>
-    <Image src={img8904} height={200} alt="pci-e riser cable clearance with fan running" />
-  </a>
-  <a href={img8901.src}>
-    <Image src={img8901} height={200} alt="front view of open case with gpu in place" />
-  </a>
-  <a href={img8902.src}>
-    <Image src={img8902} height={200} alt="bottom view of open case with sandwich layout and cables out" />
-  </a>
-  <a href={img8905.src}>
-    <Image src={img8905} height={200} alt="bottom view of open case with sandwich layout and cables in" />
-  </a>
-  <a href={img8908.src}>
-    <Image src={img8908} height={200} alt="small-form factor build completed" />
-  </a>
-</LightboxGallery>
+<Gallery
+  images={[
+    { src: img8899, alt: "not a lot of pci-e riser cable fan clearance" },
+    { src: img8904, alt: "pci-e riser cable clearance with fan running" },
+    { src: img8901, alt: "front view of open case with gpu in place" },
+    { src: img8902, alt: "bottom view of open case with sandwich layout and cables out" },
+    { src: img8905, alt: "bottom view of open case with sandwich layout and cables in" },
+    { src: img8908, alt: "small-form factor build completed" },
+  ]}
+/>
 
 ## Parts list
 
