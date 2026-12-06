@@ -81,9 +81,10 @@ change.
 ## Progressions
 
 The Progression row keeps the chords of a song. Select a chord and add it, and it goes to the end of the row. A chord
-can be in the row more than once. The Bars control sets how long a chord plays: a half bar, or 1 to 4 bars. Drag the
-chords to change their order. When the row has two or more different chords, the line below it gives the key that has
-all of them. For example, here are
+can be in the row more than once. The Length row sets how long a chord plays: from 1 beat to 4 bars. It is a ruler with
+a cell for each beat, and a click on a cell sets the end of the chord. Thus a chord can start in the middle of a bar.
+Each chord in the row shows a mark for each of its beats. Drag the chords to change their order. When the row has two or
+more different chords, the line below it gives the key that has all of them. For example, here are
 [C, G, Am and F](/tools/fretboard?key=C&family=major&mode=ionian&song=C-maj_G-maj_A-m_F-maj), which are the I, V, vi and
 IV of C major. When no key has all of them, the line gives the keys that fit best. A key has a mode name (A Dorian) when
 the row does not have its major chord and starts on a different chord. Select a key there, and the Chords row shows its
@@ -92,11 +93,13 @@ chords: a dot marks those that the row has, and the others are the chords that t
 Each chord in the row keeps its shape on the neck. Thus you can put the chords of a progression in different positions,
 and each one comes back to its position when you select it.
 
-A chord of the progression can have a fill: some notes at the end of its bar that lead to the next chord. Select a chord
-in the row, then select a fill in the Fill row. There are bass fills (a walk to the bass note of the next chord), chord
-fills (strums with a sus chord, or the chord one note at a time) and short licks. The neck shows the notes of the fill
-with numbers, and an arrow to the note of the next chord that the fill goes to. The fill that comes in from the chord
-before shows too, with fainter marks. For example, here are
+A chord of the progression can have a fill: some notes in its last beats that lead to the next chord. Select a chord in
+the row, then select a fill in the Fill row. A chord that is shorter than one bar has no fill. There are bass fills (a
+walk to the bass note of the next chord), chord fills (strums with a sus chord, or the chord one note at a time) and
+short licks. A fill has a direction: it goes up to the next chord, or down to it. The arrow button at the end of the
+Fill row changes the direction. The neck shows the notes of the fill with numbers, and an arrow to the note of the next
+chord that the fill goes to. The fill that comes in from the chord before shows too, with fainter marks. For example,
+here are
 [the same four chords with a bass walk between them](/tools/fretboard?key=C&family=major&mode=ionian&song=C-maj-fwalk_G-maj-fwalk_A-m-fwalk_F-maj-fwalk).
 
 ## Playback
@@ -106,11 +109,18 @@ selected chord, the progression, or each note of the position. With no chord sel
 control is how a chord sounds: as an arpeggio or as a strum. A strum has a pattern of down and up strokes that you can
 change.
 
-With the progression, each chord gets its bars and then the list starts again. A strum plays its pattern in each bar. An
-arpeggio plays a picking pattern: the bass note, then the three highest notes of the chord. A fill takes the last beats
-of the last bar of a chord. A half bar is two beats, so two chords fit in one bar. You can set the tempo, and you can
-change the chord or the position while it plays. There is also a drone on the home note. A drone is a quick way to hear
-what a mode sounds like, because you hear each note that you play against the home note.
+Next to the tempo is the time signature: 4/4, 3/4, 6/8 or 12/8. The strum pattern and the picking pattern have a slot
+for each eighth note of one bar, so they change with the signature, and each signature keeps its own patterns. In 6/8
+and 12/8 a beat is three eighth notes (a dotted quarter note), and the tempo counts these beats. There the hand has no
+fixed direction, so each slot of the strum pattern is a rest, a downstroke or an upstroke.
+
+With the progression, each chord plays for its length and then the list starts again. A strum follows the bar: a chord
+that starts on beat 3 plays the strums of beat 3 and after. An arpeggio plays a picking pattern, which starts again with
+each chord: the bass note, then the three highest notes of the chord. A fill takes the last beats of a chord. In 4/4,
+two chords of two beats fit in one bar. When you change the time signature, a bar stays a bar: a chord of 2 bars is 2
+bars in each signature. You can set the tempo, and you can change the chord or the position while it plays. There is
+also a drone on the home note. A drone is a quick way to hear what a mode sounds like, because you hear each note that
+you play against the home note.
 
 ## Your guitar
 
