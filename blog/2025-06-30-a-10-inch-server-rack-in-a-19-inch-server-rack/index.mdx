@@ -11,8 +11,7 @@ tldr:
 heroDisabled: true
 ---
 
-import LightboxGallery from "components/LightboxGallery.astro";
-import { Picture } from "astro:assets";
+import Gallery from "components/Gallery.astro";
 import img0059 from "./IMG_0059.jpg";
 import img0060 from "./IMG_0060.jpg";
 import img0061 from "./IMG_0061.jpg";
@@ -27,7 +26,6 @@ import img0190 from "./IMG_0190.jpg";
 import img0193 from "./IMG_0193.jpg";
 import img0207 from "./IMG_0207.jpg";
 import img0209 from "./IMG_0209.jpg";
-import styles from "./styles.module.scss";
 
 The standard server rack is 19 inches wide with 1.75 inch tall rack units. This means most rack equipment you'll find
 readily available for purchase is standardized around this 19-inch rack size. However, most 3d printers do not have a
@@ -40,34 +38,17 @@ enthusiasts. This smaller size allows for a full tray to be printed in a 256mm x
 [BambuLabs X1C](https://us.store.bambulab.com/products/x1-carbon)) as a single print. But what if you want both? What if
 you want easily available 19-inch rack equipment alongside your own custom 10-inch trays?
 
-<LightboxGallery class={styles.gallery} selector="img">
-  <figure class="small right">
-    <Picture src={img0062} alt="two rails, 10 inches apart" layout="full-width" data-src={img0062.src} />
-    <div>
-      <Picture
-        src={img0059}
-        alt="a rail custom fabricated by sendcutsend"
-        layout="constrained"
-        data-src={img0059.src}
-        height={250}
-      />
-      <Picture
-        src={img0060}
-        alt="profile view of custom rail"
-        layout="constrained"
-        height={250}
-        data-src={img0060.src}
-      />
-      <Picture
-        src={img0061}
-        alt="profile view of custom rail"
-        layout="constrained"
-        height={250}
-        data-src={img0061.src}
-      />
-    </div>
-  </figure>
-</LightboxGallery>
+<figure class="small right">
+  <Gallery
+    variant="featured"
+    images={[
+      { src: img0062, alt: "two rails, 10 inches apart" },
+      { src: img0059, alt: "a rail custom fabricated by sendcutsend" },
+      { src: img0060, alt: "profile view of custom rail" },
+      { src: img0061, alt: "profile view of custom rail" },
+    ]}
+  />
+</figure>
 
 I have seen racks on racks and racks next to racks, but I figured why not a rack-mountable rack? And for
 space-efficiency we might as well mount it sideways!
@@ -86,46 +67,18 @@ like a reasonable trade-off considering you can now easily design and print your
 I used [SendCutSend](https://sendcutsend.com/) to fabricate the rails out of powder-coated .059" Mild Steel, and you too
 can have them custom fabricated using the [provided DXF file](/files/19to10inchRailWithFlange.zip).
 
-<LightboxGallery class={styles.gallery} selector="img">
-  <figure class="center">
-    <Picture
-      src={img0077}
-      alt="19-inch prototype rack with 10-inch rack rails inside"
-      layout="full-width"
-      data-src={img0077.src}
-    />
-    <div>
-      <Picture
-        src={img0108}
-        alt="front view of 19-inch prototype rack with 10-inch rack inside"
-        layout="constrained"
-        data-src={img0108.src}
-        height={250}
-      />
-      <Picture
-        src={img0111}
-        alt="rear view of 19-inch prototype rack with 10-inch rack inside"
-        layout="constrained"
-        data-src={img0111.src}
-        height={250}
-      />
-      <Picture
-        src={img0127}
-        alt="front view of 19-inch prototype rack with 10-inch rack inside and 19-inch components"
-        layout="constrained"
-        data-src={img0127.src}
-        height={250}
-      />
-      <Picture
-        src={img0130}
-        alt="rear view of 19-inch prototype rack with 10-inch rack inside and 19-inch components"
-        layout="constrained"
-        data-src={img0130.src}
-        height={250}
-      />
-    </div>
-  </figure>
-</LightboxGallery>
+<figure class="center">
+  <Gallery
+    variant="featured"
+    images={[
+      { src: img0077, alt: "19-inch prototype rack with 10-inch rack rails inside" },
+      { src: img0108, alt: "front view of 19-inch prototype rack with 10-inch rack inside" },
+      { src: img0111, alt: "rear view of 19-inch prototype rack with 10-inch rack inside" },
+      { src: img0127, alt: "front view of 19-inch prototype rack with 10-inch rack inside and 19-inch components" },
+      { src: img0130, alt: "rear view of 19-inch prototype rack with 10-inch rack inside and 19-inch components" },
+    ]}
+  />
+</figure>
 
 I've been prototyping my 10-inch rack rails in a 19-inch desktop rack I've designed above,
 [and you can print it yourself](https://makerworld.com/en/models/1531095-desktop-19-inch-prototyping-server-rack) if
@@ -135,41 +88,18 @@ Here's some pictures of the completed 10-inch rack (that contains my
 [Raspberry-Pi Kubernetes cluster](https://www.richsnapp.com/article/2024/07-05-prepping-for-the-cka)) being installed
 inside my 19-inch rack stuffed in a utility closet alongside all my other networking equipment.
 
-<LightboxGallery class={styles.gallery} selector="img">
-  <figure class="center">
-    <Picture src={img0193} alt="completed 10-inch rack resting on side" layout="full-width" data-src={img0193.src} />
-    <div>
-      <Picture
-        src={img0190}
-        alt="me holding the completed 10-inch rack"
-        layout="constrained"
-        data-src={img0190.src}
-        height={250}
-      />
-      <Picture
-        src={img0169}
-        alt="a raspberry pi 5 on its tray before installing it in the kuberenetes cluster inside the 10-inch rack"
-        layout="constrained"
-        data-src={img0169.src}
-        height={250}
-      />
-      <Picture
-        src={img0209}
-        alt="front view of my 19-inch rack in the utility closet"
-        layout="constrained"
-        data-src={img0209.src}
-        height={250}
-      />
-      <Picture
-        src={img0207}
-        alt="zoomed-in front view of my 19-inch rack in the utility closet"
-        layout="constrained"
-        data-src={img0207.src}
-        height={250}
-      />
-    </div>
-  </figure>
-</LightboxGallery>
+<figure class="center">
+  <Gallery
+    variant="featured"
+    images={[
+      { src: img0193, alt: "completed 10-inch rack resting on side" },
+      { src: img0190, alt: "me holding the completed 10-inch rack" },
+      { src: img0169, alt: "a raspberry pi 5 on its tray before installing it in the kuberenetes cluster inside the 10-inch rack" },
+      { src: img0209, alt: "front view of my 19-inch rack in the utility closet" },
+      { src: img0207, alt: "zoomed-in front view of my 19-inch rack in the utility closet" },
+    ]}
+  />
+</figure>
 
 ## Files
 

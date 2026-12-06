@@ -8,8 +8,7 @@ heroDisabled: true
 ---
 
 import { Image } from "astro:assets";
-import LightboxGallery from "components/LightboxGallery.astro";
-import styles from "./styles.module.scss";
+import Gallery from "components/Gallery.astro";
 
 import imgDrake from "./drake.jpg";
 import img8166 from "./IMG_8166.jpg";
@@ -39,21 +38,17 @@ The new build actually runs _so_ cool that it has put overclocking back on the t
 running at peak efficiency inside it has put this mini-machine back in super computer territory, at least until next
 year.
 
-<LightboxGallery selector="img">
-  <figure class={`${styles.images} center`}>
-    <Image alt="small-form-factor battlestation" src={img8166} data-src={img8166.src} />
-    <div>
-      <Image
-        alt="CPU and motherobard in small-form-factor PC with PSU"
-        src={img8172}
-        height="100"
-        data-src={img8172.src}
-      />
-      <Image alt="GPU in small-form-factor PC" src={img8157} height="100" data-src={img8157.src} />
-    </div>
-    <figcaption>Some assembly required.</figcaption>
-  </figure>
-</LightboxGallery>
+<figure class="center">
+  <Gallery
+    variant="featured"
+    images={[
+      { src: img8166, alt: "small-form-factor battlestation" },
+      { src: img8172, alt: "CPU and motherobard in small-form-factor PC with PSU" },
+      { src: img8157, alt: "GPU in small-form-factor PC" },
+    ]}
+  />
+  <figcaption>Some assembly required.</figcaption>
+</figure>
 
 ## Parts list
 
