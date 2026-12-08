@@ -31,6 +31,7 @@ You've probably been in a situation where you wanted to merge an array of object
 common solutions to the problem.
 
 <figure class={`center ${ styles.good }`}>
+
 ```javascript
 let items = [
   {name: "something", value: true},
@@ -49,23 +50,26 @@ let result = {};
 for(let item of items) {
   result[item.name] = item.value;
 }
-````
+```
+
 </figure>
 
-While the later "for loop" is arguably easier to read, the former "reduce" is fine and becoming more common as the React community
-increasingly adopts a more functional programming style, often eschewing iterative statements in favor of function
-expressions which can be easily [inlined into components](https://cdb.reacttraining.com/react-inline-functions-and-performance-bdff784f5578).
-I  personally like them both.
+While the later "for loop" is arguably easier to read, the former "reduce" is fine and becoming more common as the React
+community increasingly adopts a more functional programming style, often eschewing iterative statements in favor of
+function expressions which can be easily
+[inlined into components](https://cdb.reacttraining.com/react-inline-functions-and-performance-bdff784f5578). I
+personally like them both.
 
 I'm not so much a fan of this latest emerging style.
 
 <figure class={`center ${styles.bad}`}>
+
 ```javascript
 // we'll call this "reduce ...spread"
 let result = items.reduce((acc, item) => ({
    ...acc, [item.name]: item.value
 }), {})
-````
+```
 
 </figure>
 
@@ -294,11 +298,13 @@ this case?
 Let's look at the code again, this time highlighting an important part.
 
 <figure class="center">
+
 ```javascript
 let result = items.reduce((acc, item) => ({
   ...acc, [item.name]: item.value
 }), {}) // notice object literal for initialization
 ```
+
 </figure>
 
 The object we're avoiding mutation on is a reference _that we created_; in other words, mutating this parameter is not

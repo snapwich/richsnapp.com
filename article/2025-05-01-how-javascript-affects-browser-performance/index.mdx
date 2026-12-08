@@ -70,6 +70,7 @@ clicked, simulate executing some work in javascript that updates your applicatio
 milliseconds and updates a text field with the value during each iteration.
 
 <figure class="center">
+
 ```javascript
 const [time, setTime] = useState(0);
 
@@ -102,6 +103,7 @@ function doSetTimeoutWork() {
   doSetTimeoutWork();
 </Button>
 ```
+
 </figure>
 
 Do you notice what happens when you click the button?
@@ -135,6 +137,7 @@ dragging the box below, then click `work()`, then try dragging the box again. Se
 <DraggableDemo client:load />
 
 <figure class="center">
+
 ```javascript
 const TARGET_FPS = 10;
 const targetFrameDuration = 1000 / TARGET_FPS;
@@ -165,6 +168,7 @@ function work() {
   }
 }
 ```
+
 </figure>
 
 We can see that when the frame rate drops significantly so does our ability to interact with the page. This means it's
@@ -204,6 +208,7 @@ is setting a css transition property onto the element which is allowing the brow
 <AnimationDemo client:load />
 
 <figure class="center">
+
 ```javascript
 function doAnimationFrameWork() {
   const start = Date.now();
@@ -243,6 +248,7 @@ function doCssTransition() {
   }
 />;
 ```
+
 </figure>
 
 Try each and see what it looks like. Then click `work()` and try both again and see how the experience changes. Doing

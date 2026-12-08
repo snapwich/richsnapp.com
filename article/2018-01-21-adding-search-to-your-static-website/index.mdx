@@ -86,6 +86,7 @@ and font-size changes; and currently our search has a few more problems than a s
 manually fix our problem and add some better styling while we're at it.
 
 <figure class="smallest right">
+
 ```less
 // Just a little bit of styling...
 .search-box {
@@ -138,6 +139,7 @@ manually fix our problem and add some better styling while we're at it.
   }
 }
 ```
+
 </figure>
 
 With some javascript to clear the placeholder text and a slight smattering of `!important` tags we end up with something
@@ -181,51 +183,53 @@ this basically renders our search results as a giant popup advertisement on mobi
 have a configuration option that allows us to open the search results in a separate page... but then how is that better
 than just manually redirecting our visitors to a google search results page to begin with?
 
-Or... We can give our visitors the same experience they would have had with Google Custom Search
-(without any of the headache and third-party code inclusions) by just creating a search box that manually redirects them
-to a pre-populated Google search results page.
+Or... We can give our visitors the same experience they would have had with Google Custom Search (without any of the
+headache and third-party code inclusions) by just creating a search box that manually redirects them to a pre-populated
+Google search results page.
 
 <figure class={`${styles['search-figure']} center`}>
-  ```html
-  <template>
-    <div class="google-search">
-      <button @click="search(text)">
-        <i class="fa fa-search"></i>
-      </button>
-      <input ref="input"
-             title="Site Search"
-             v-on:keyup.13="search(text)"
-             v-model="text" />
-    </div>
-  </template>
 
-  <script>
-    export default {
-      props: [
-        'site'
-      ],
-      data() {
-        return {
-          text: ''
-        }
-      },
-      methods: {
-        search(str) {
-          if (str) {
-            window.open([
-              'https://www.google.com/search?q=',
-              this.site ? 'site:' + this.site + '+' : '',
-              encodeURIComponent(str)
-            ].join(''));
-          } else {
-            this.$refs.input.focus();
-          }
+```html
+<template>
+  <div class="google-search">
+    <button @click="search(text)">
+      <i class="fa fa-search"></i>
+    </button>
+    <input ref="input"
+           title="Site Search"
+           v-on:keyup.13="search(text)"
+           v-model="text" />
+  </div>
+</template>
+
+<script>
+  export default {
+    props: [
+      'site'
+    ],
+    data() {
+      return {
+        text: ''
+      }
+    },
+    methods: {
+      search(str) {
+        if (str) {
+          window.open([
+            'https://www.google.com/search?q=',
+            this.site ? 'site:' + this.site + '+' : '',
+            encodeURIComponent(str)
+          ].join(''));
+        } else {
+          this.$refs.input.focus();
         }
       }
     }
-  </script>
+  }
+</script>
 
 ```
+
 </figure>
 
 <figure class="center">
@@ -233,7 +237,6 @@ to a pre-populated Google search results page.
 <figcaption>Our google search vue component</figcaption>
 </figure>
 
-Simple, effective, and overall works well enough!  It even has less ads, for whatever reason.  I think we have a
-winner!
+Simple, effective, and overall works well enough! It even has less ads, for whatever reason. I think we have a winner!
 
 And that is how you add google search to a static website!
